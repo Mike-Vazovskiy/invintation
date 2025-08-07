@@ -1,0 +1,353 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Wedding theme colors */
+    --rose-blush: hsl(345, 65%, 85%);
+    --peach-cream: hsl(25, 55%, 90%);
+    --champagne: hsl(45, 35%, 92%);
+    --dusty-rose: hsl(345, 45%, 75%);
+    --primary: hsl(345, 65%, 65%);
+    --foreground: hsl(345, 25%, 25%);
+    --muted-foreground: hsl(345, 15%, 55%);
+    --card-bg: hsl(25, 50%, 97%);
+    --border: hsl(25, 25%, 88%);
+    
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, var(--rose-blush), var(--peach-cream));
+    --gradient-soft: linear-gradient(180deg, var(--peach-cream), var(--champagne));
+    --gradient-primary: linear-gradient(135deg, var(--primary), var(--dusty-rose));
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px rgba(204, 81, 96, 0.1);
+    --shadow-romantic: 0 8px 30px -8px rgba(204, 81, 96, 0.3);
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, rgba(204, 81, 96, 0.1), rgba(245, 222, 179, 0.2));
+    min-height: 100vh;
+    color: var(--foreground);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Utility classes */
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.bg-soft-gradient {
+    background: var(--gradient-soft);
+}
+
+.romantic-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.wedding-card {
+    background: rgba(255, 250, 245, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(217, 169, 149, 0.5);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-romantic);
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 5rem 1rem;
+    text-align: center;
+}
+
+.heart {
+    position: absolute;
+    animation: floating 6s ease-in-out infinite;
+}
+
+.heart-1 {
+    top: 2.5rem;
+    left: 25%;
+    color: rgba(204, 81, 96, 0.4);
+}
+
+.heart-2 {
+    top: 5rem;
+    right: 33%;
+    color: rgba(204, 81, 96, 0.3);
+    animation-delay: 2s;
+}
+
+.heart-3 {
+    top: 8rem;
+    left: 33%;
+    color: rgba(245, 222, 179, 0.5);
+    animation-delay: 4s;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 5rem);
+    margin-bottom: 1rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.title-divider {
+    width: 6rem;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--primary), transparent);
+    margin: 0 auto 2rem;
+}
+
+.subtitle {
+    font-size: clamp(1.125rem, 3vw, 1.5rem);
+    color: var(--muted-foreground);
+    margin-bottom: 2rem;
+}
+
+.event-title {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    margin-bottom: 0.5rem;
+}
+
+/* Info Section */
+.info-section {
+    padding: 4rem 1rem;
+}
+
+.flower-image {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.flower-image img {
+    width: 10rem;
+    height: 7rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.location-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-icon {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.info-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--foreground);
+}
+
+.info-value {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.info-detail {
+    font-size: 1.125rem;
+    color: var(--muted-foreground);
+}
+
+/* Countdown Section */
+.countdown-section {
+    padding: 4rem 1rem;
+    background: rgba(204, 81, 96, 0.05);
+}
+
+.countdown-container {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.countdown-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .countdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.countdown-digit {
+    background: linear-gradient(to bottom right, rgba(204, 81, 96, 0.2), rgba(245, 222, 179, 0.3));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(217, 169, 149, 0.3);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+}
+
+.countdown-number {
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-weight: bold;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.countdown-label {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+/* Message Section */
+.message-section {
+    padding: 4rem 1rem;
+}
+
+.message-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.message-text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--muted-foreground);
+    margin-bottom: 1.5rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.message-signature {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.25rem;
+    color: var(--primary);
+}
+
+.message-signature svg {
+    color: var(--primary);
+}
+
+/* Footer */
+.footer {
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+/* Animations */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 3rem 1rem;
+    }
+    
+    .info-section,
+    .countdown-section,
+    .message-section {
+        padding: 2rem 1rem;
+    }
+    
+    .wedding-card {
+        padding: 1.5rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
